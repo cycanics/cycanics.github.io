@@ -15,7 +15,7 @@ const a1 = (await published()).some((a) => a.id === 'weights-vs-probe');
   <code>ssh</code> — an agent in a sandbox, a script, a person in a terminal — can take part.</p>
 
   <h2 id="session-sentinel"><a href="https://github.com/cycanics/session-sentinel">session-sentinel</a></h2>
-  <p><strong>Running many Claude Code sessions? Know which ones died, and bring them back.</strong>
+  <p><strong>Find and restore Claude Code sessions killed by a reboot, an OOM or a crash.</strong>
   A reboot or an OOM kill takes down a dozen sessions at once, and Claude Code leaves no record of which ones were mid-task.
   session-sentinel records every session start and clean exit, lists the ones that never finished, and gives you the resume
   command for each, or reopens them all as terminal tabs in one go. It stays fast with thousands of transcripts.
@@ -25,20 +25,22 @@ const a1 = (await published()).some((a) => a.id === 'weights-vs-probe');
 /plugin install session-sentinel@session-sentinel</code></pre>
 
   <h2 id="stallwatch"><a href="https://github.com/cycanics/stallwatch">stallwatch</a></h2>
-  <p><strong>Notices when a Claude Code agent waits on a process that has gone idle, and tells the agent.</strong>
+  <p><strong>Nudges Claude Code agents stuck on a hung command.</strong>
   A foreground command blocked on a pipe nobody writes, a background script that never reports, a subagent stuck on one of
   those: nothing says so, and the agent waits. stallwatch first reads the agent's own processes twice, ten seconds apart;
   rising CPU time, disk bytes or received network bytes, or a growing output file, mean busy, and no model is called. Only when nothing moved
-  does a read-only checker, on Haiku by default, read the agent's conversation and give a verdict; on <code>stalled</code>
-  the agent is told what the checker saw. Linux and macOS, Claude Code 2.1.326 or later.</p>
+  does a read-only checker, on Haiku by default, read the agent's conversation and give a verdict. On <code>stalled</code>
+  stallwatch barges in and tells the agent what the checker saw, even mid-turn. Nothing is killed unless stopping stalled
+  subagents is enabled. Linux and macOS, Claude Code 2.1.326 or later.</p>
   <pre><code>/plugin marketplace add cycanics/stallwatch
 /plugin install stallwatch@stallwatch</code></pre>
 
   <h2 id="memory2wiki"><a href="https://github.com/cycanics/memory2wiki">memory2wiki</a></h2>
-  <p><strong>Keeps a project's Claude Code memory in the <code>memory/</code> folder of the project's wiki.</strong>
-  The wiki repository (<code>&lt;origin&gt;.wiki.git</code>) is cloned at session start, and the memory is committed and pushed
-  at the end of each turn that changed it, so the memory follows the project to every machine. On GitHub the wiki of a public
-  repository is public too, so by default memory2wiki does nothing for a repository anyone can read.</p>
+  <p><strong>Claude Code's project memory as the project's wiki: visible, readable, separate from your branches.</strong>
+  The notes are wiki pages next to the code, readable in the browser, and a note fixed there is loaded at the next session
+  start; the wiki is its own git repository, so notes never show up in your branches, diffs or PRs. On GitHub the wiki of a
+  public repository is public too, so memory2wiki does nothing for a repository anyone can read, unless you opt in for it.
+  On GitHub, wikis on private repositories need GitHub Pro, Team or Enterprise.</p>
   <pre><code>/plugin marketplace add cycanics/memory2wiki
 /plugin install memory2wiki@memory2wiki</code></pre>
 
