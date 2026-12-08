@@ -53,7 +53,7 @@ Resume:  cd <cwd> && claude --resume <session-id>
 
 ## stallwatch: nudge agents stuck on a hung command
 
-When an agent is waiting on any shell or monitor which has no activity this mod doesnt let agent stuck for hours.
+When an agent is waiting on any shell or monitor which has no activity, stallwatch doesn't let the agent stay stuck for hours.
 
 How it decides:
 
@@ -105,7 +105,7 @@ How it decides:
 
 As long as the processes show any work, no model is called. The checker is there for what processes can't tell: a deliberate `sleep 900` is not a stall, and only the conversation knows that. It can only read, and every call it makes passes a gate that refuses anything else. On "stalled" it barges in and tells the agent what it saw, even mid-turn. The command the agent waited on keeps running in the background. Nothing is killed, unless you allow it to stop stalled subagents.
 
- The commands are for when you want to look or tune it:
+The commands are for when you want to look or tune it:
 
 ```
 /stallwatch                      what it watches, checks done, tokens used
