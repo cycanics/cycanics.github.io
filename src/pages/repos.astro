@@ -18,9 +18,29 @@ const a1 = (await published()).some((a) => a.id === 'weights-vs-probe');
   <p><strong>Running many Claude Code sessions? Know which ones died, and bring them back.</strong>
   A reboot or an OOM kill takes down a dozen sessions at once, and Claude Code leaves no record of which ones were mid-task.
   session-sentinel records every session start and clean exit, lists the ones that never finished, and gives you the resume
-  command for each, or reopens them all as terminal tabs in one go. It stays fast with thousands of transcripts.</p>
+  command for each, or reopens them all as terminal tabs in one go. It stays fast with thousands of transcripts.
+  <code>claude-resume-tabs --from FILE</code> reopens sessions picked by another tool or your own script instead: a JSON list
+  of session ids and directories, read from a file or stdin.</p>
   <pre><code>/plugin marketplace add cycanics/session-sentinel
 /plugin install session-sentinel@session-sentinel</code></pre>
+
+  <h2 id="stallwatch"><a href="https://github.com/cycanics/stallwatch">stallwatch</a></h2>
+  <p><strong>Notices when a Claude Code agent waits on a process that has gone idle, and tells the agent.</strong>
+  A foreground command blocked on a pipe nobody writes, a background script that never reports, a subagent stuck on one of
+  those: nothing says so, and the agent waits. stallwatch first reads the agent's own processes twice, ten seconds apart;
+  rising CPU time, disk bytes or received network bytes, or a growing output file, mean busy, and no model is called. Only when nothing moved
+  does a read-only checker, on Haiku by default, read the agent's conversation and give a verdict; on <code>stalled</code>
+  the agent is told what the checker saw. Linux and macOS, Claude Code 2.1.326 or later.</p>
+  <pre><code>/plugin marketplace add cycanics/stallwatch
+/plugin install stallwatch@stallwatch</code></pre>
+
+  <h2 id="memory2wiki"><a href="https://github.com/cycanics/memory2wiki">memory2wiki</a></h2>
+  <p><strong>Keeps a project's Claude Code memory in the <code>memory/</code> folder of the project's wiki.</strong>
+  The wiki repository (<code>&lt;origin&gt;.wiki.git</code>) is cloned at session start, and the memory is committed and pushed
+  at the end of each turn that changed it, so the memory follows the project to every machine. On GitHub the wiki of a public
+  repository is public too, so by default memory2wiki does nothing for a repository anyone can read.</p>
+  <pre><code>/plugin marketplace add cycanics/memory2wiki
+/plugin install memory2wiki@memory2wiki</code></pre>
 
   <h2 id="unspoof"><a href="https://github.com/cycanics/unspoof">unspoof</a></h2>
   <p><img src="/unspoof.jpg" alt="Two rows of metal type spelling login under a magnifying glass; in one row the i is a look-alike letter: unspoof" width="1280" height="640" style="width:100%;height:auto;border-radius:6px" /></p>
